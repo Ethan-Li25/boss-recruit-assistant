@@ -1,0 +1,19 @@
+{
+  "name": "bosschajian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "适用于 Microsoft Edge 及其他 Chromium 浏览器的本地扩展，用一个侧边栏完成候选人触达、主动回复和附件简历下载。",
+  "directories": {
+    "lib": "lib",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/run.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright-core": "^1.63.0"
+  }
+}

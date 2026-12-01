@@ -1,0 +1,163 @@
+:root{
+  --brand:#00a983;--brand-dark:#087765;--brand-soft:#e4f7f1;--ink:#17242b;
+  --muted:#60717a;--line:#d9e5e1;--surface:#fff;--bg:#f3f7f6;--danger:#d94b4b;
+  --warning-bg:#fff7df;--warning:#75510a;
+  font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);font-size:14px
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-width:320px;background:var(--bg)}
+body.settings-open{overflow:hidden}
+button,input,select,textarea{font:inherit}
+button{color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:18px;line-height:1.3}
+h2{font-size:17px;line-height:1.4}
+
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px 11px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;color:#fff;background:var(--brand-dark);border-radius:10px;font-size:21px;font-weight:800}
+.brand>div{min-width:0}
+.brand p{display:flex;align-items:center;gap:6px;margin-top:3px;max-width:155px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#e0a72c;box-shadow:0 0 0 3px #fff4d9}
+.status-dot.connected{background:#16a66f;box-shadow:0 0 0 3px #dcf7ec}
+.status-dot.disconnected{background:#dd5656;box-shadow:0 0 0 3px #ffe7e7}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto}
+.header-button{min-height:34px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--brand-dark);background:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.header-button:hover,.header-button[aria-expanded="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.status-strip{display:flex;align-items:center;gap:8px;padding:6px 16px;color:var(--muted);background:#fff;font-size:12px;border-bottom:1px solid var(--line)}
+.badge{flex:0 0 auto;padding:4px 8px;border-radius:999px;font-size:11px;color:var(--muted);background:#edf2f0}
+.badge.running{color:var(--brand-dark);background:var(--brand-soft)}
+.badge.error{color:var(--danger);background:#fff0f0}
+
+.mode-switch{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:11px 12px;background:rgba(243,247,246,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.mode-card{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:8px 5px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.mode-card:disabled{opacity:.55;cursor:not-allowed}
+.mode-card.active{color:#fff;background:var(--brand);border-color:var(--brand);box-shadow:0 4px 12px rgba(0,169,131,.18)}
+.mode-number{display:grid;place-items:center;width:21px;height:21px;flex:0 0 21px;border-radius:50%;color:var(--brand-dark);background:var(--brand-soft);font-size:12px}
+.mode-card.active .mode-number{color:var(--brand-dark);background:#fff}
+
+main{display:flex;flex-direction:column;gap:12px;padding:12px 12px 22px}
+.page-requirement{display:flex;align-items:center;gap:11px;padding:13px 14px;border:1px solid #f0d58a;border-radius:11px;color:var(--warning);background:var(--warning-bg)}
+.requirement-icon{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;color:#fff;background:#d6971d;font-size:16px;font-weight:900}
+.page-requirement strong{display:block;font-size:14px;line-height:1.4}
+.page-requirement p{margin-top:2px;font-size:15px;font-weight:800;line-height:1.45}
+.section{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 16px rgba(18,52,46,.04)}
+.section-title{display:flex;align-items:flex-start;gap:9px;margin-bottom:12px}
+.section-title>div{min-width:0}
+.section-title p,.status-head p,.settings-head p{margin-top:3px;font-size:13px;color:var(--muted);line-height:1.5}
+.step{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;color:#fff;background:var(--brand-dark);font-size:13px;font-weight:800}
+
+label{display:flex;flex-direction:column;gap:7px;margin-top:12px;font-size:14px;font-weight:700}
+input,select,textarea{width:100%;padding:11px 12px;color:var(--ink);background:#fbfdfc;border:1px solid var(--line);border-radius:9px;outline:none;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,169,131,.11)}
+textarea{resize:vertical;min-height:72px;line-height:1.6}
+.hint{font-size:12px;color:var(--muted);font-weight:400;line-height:1.45}
+.range-inputs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.range-inputs input{flex:1;min-width:0}
+.range-inputs i{flex:0 0 auto;font-style:normal;white-space:nowrap;color:var(--muted);font-weight:400;font-size:13px}
+.confirm{flex-direction:row;align-items:flex-start;line-height:1.5;font-weight:500}.confirm input{width:auto;margin-top:3px;transform:scale(1.12)}
+.safety{margin-top:12px;padding:11px;border-radius:9px;color:var(--warning);background:var(--warning-bg);font-size:12px;line-height:1.55}
+.row{display:flex;gap:9px;margin-top:14px}
+.btn{min-height:40px;padding:10px 14px;border:0;border-radius:9px;font-size:14px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}
+.primary{flex:1;color:#fff;background:var(--brand)}.secondary{color:var(--brand-dark);background:var(--brand-soft)}.ghost{color:var(--muted);background:#edf2f0}.danger{color:var(--danger);background:#fff0f0;border:1px solid #f5cccc}
+.row.compact .secondary{flex:1}.action-row{padding-top:2px}.action-row .danger{width:84px}
+.api-actions{grid-column:1/-1;margin-top:12px}.api-actions .btn{flex:1}
+.api-result{grid-column:1/-1;margin-top:9px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;font-size:12px;font-weight:700;line-height:1.55}
+.api-result.loading{color:#52665f;background:#f3f7f6}.api-result.success{color:#08745f;background:#e8f8f2;border-color:#b8e4d7}.api-result.error{color:#a43737;background:#fff1f1;border-color:#f0caca}
+
+.status-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.status-head-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.text-button{padding:7px 2px;border:0;color:var(--brand-dark);background:transparent;font-size:13px;font-weight:700;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stats.four-columns{grid-template-columns:repeat(4,1fr)}
+.stats span{display:flex;flex-direction:column;align-items:center;padding:9px 2px;border-right:1px solid var(--line);font-size:11px;color:var(--muted)}.stats span:last-child{border-right:0}
+.stats b{font-size:17px;color:var(--brand-dark)}.stats i{font-style:normal}
+.logs{height:340px;overflow:auto;padding:11px 12px;border-radius:9px;color:#d8ebe5;background:#10201d;font:12px/1.7 "Cascadia Code","Microsoft YaHei",monospace}
+.log{display:grid;grid-template-columns:64px 1fr;gap:8px}.log time{color:#76958c;flex:0 0 64px}.log span{white-space:pre-wrap;word-break:break-word}.log.success{color:#73e0bd}.log.warn{color:#ffd27c}.log.error{color:#ff9292}.empty{padding:76px 0;text-align:center;color:#76958c}
+/* 日志大窗口：铺满侧边栏视口，便于逐字核对完整简历内容 */
+.logs.expanded{position:fixed;inset:0;z-index:30;height:auto;border-radius:0;font-size:13px;line-height:1.8;padding-top:52px}
+/* 展开态的悬浮「缩小日志」按钮：放在右上角浏览器关闭「×」的左侧，
+   避免与浏览器自带的侧边栏关闭按钮重叠导致误关插件 */
+.collapse-log{display:none;position:fixed;top:12px;right:52px;z-index:31;height:32px;padding:0 14px;border:1px solid rgba(216,235,229,.45);border-radius:16px;color:#d8ebe5;background:rgba(16,32,29,.85);font-size:13px;font-weight:700;line-height:1;cursor:pointer}
+.collapse-log:hover{background:rgba(16,32,29,1);border-color:#d8ebe5}
+.logs.expanded ~ .collapse-log{display:block}
+
+.settings-backdrop{position:fixed;z-index:20;inset:0;background:rgba(15,31,28,.4);backdrop-filter:blur(2px)}
+.settings-sheet{position:fixed;z-index:21;inset:0;overflow:auto;padding:18px 16px 28px;background:var(--surface)}
+.settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.settings-head>div{min-width:0}
+.sheet-close{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;padding:0;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:#f6f9f8;font-size:25px;line-height:1;cursor:pointer}
+.editor-details{margin-top:11px;border-top:1px solid var(--line)}
+.editor-details summary{display:flex;justify-content:space-between;gap:10px;padding:13px 1px 3px;color:var(--brand-dark);font-size:14px;font-weight:800;cursor:pointer;list-style:none}
+.editor-details summary::-webkit-details-marker{display:none}.editor-details summary span{color:var(--muted);font-size:12px;font-weight:400;text-align:right}
+.prompt-section{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.prompt-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.prompt-heading>div{min-width:0}.prompt-heading h3{font-size:15px;line-height:1.4;color:var(--brand-dark)}
+.prompt-heading p{margin-top:3px;font-size:12px;color:var(--muted);line-height:1.45}
+.rule-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto}
+.help-button{flex:0 0 auto;min-height:34px;padding:7px 9px;border:1px solid var(--brand);border-radius:8px;color:var(--brand-dark);background:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.help-button[aria-expanded="true"]{background:var(--brand-soft)}
+.help-button.filled{color:#fff;background:var(--brand-dark);border-color:var(--brand-dark)}
+.prompt-help{margin-bottom:10px;padding:12px;border:1px solid #bfe5da;border-radius:10px;background:#f1fbf8;color:var(--ink)}
+.prompt-help strong{font-size:14px}.prompt-help p{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.55}
+.prompt-help pre{margin:10px 0;padding:10px;white-space:pre-wrap;border-radius:8px;background:#fff;font:12px/1.65 "Microsoft YaHei",sans-serif;color:#36534c}
+.prompt-help .btn{width:100%;min-height:36px}
+.fixed-tag{flex:0 0 auto;padding:5px 8px;border-radius:999px;color:var(--brand-dark);background:var(--brand-soft);font-size:11px;font-weight:800}
+.fixed-rule-copy{padding:11px;border-radius:9px;color:#50645e;background:#f3f7f6;font-size:12px;line-height:1.6}
+.style-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0;padding:0;border:0}
+.style-options legend{grid-column:1/-1;margin-bottom:2px;font-size:14px;font-weight:800}
+.style-options label{display:flex;flex-direction:row;align-items:flex-start;gap:8px;margin:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-weight:400}
+.style-options label:has(input:checked){border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 2px rgba(0,169,131,.08)}
+.style-options input{width:auto;margin:3px 0 0;padding:0;transform:none;accent-color:var(--brand)}
+.style-options span{display:flex;flex-direction:column;gap:2px;min-width:0}.style-options b{font-size:13px}.style-options small{color:var(--muted);font-size:11px;line-height:1.4}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.wide{grid-column:1/-1}
+
+/* ===== 岗位设置：两级视图（BOSS 职位管理风格卡片） ===== */
+.job-sync-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.job-sync-row .btn{flex:0 0 auto}
+.job-sync-row .hint{flex:1;min-width:0}
+.job-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+/* 同步日志：岗位列表下方的小型日志区，只展示同步过程的关键步骤 */
+.job-sync-log{display:flex;flex-direction:column;gap:3px;max-height:150px;overflow:auto;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#f7fbfa;font-size:11.5px;line-height:1.55}
+.job-sync-log:empty{display:none}
+.job-sync-log .sync-line{color:var(--ink)}
+.job-sync-log .sync-line.warn{color:#b8630f}
+.job-sync-log .sync-line.error{color:#c0392b}
+.job-sync-log .sync-line.success{color:var(--brand-dark)}
+.job-card{display:block;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.job-card:hover{border-color:var(--brand);box-shadow:0 2px 10px rgba(0,169,131,.12)}
+/* 待补充 JD 的岗位卡：琥珀色虚线框 + 浅底，一眼可辨「还没配完」 */
+.job-card.todo{border:1.5px dashed #e8a13c;background:#fffdf6}
+.job-card.todo:hover{border-color:#d98f1f;box-shadow:0 2px 10px rgba(232,161,60,.18)}
+.job-card-head{display:flex;align-items:center;gap:7px}
+.job-card-name{flex:1;min-width:0;font-size:15px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job-card-urgent{flex:0 0 auto;padding:1px 5px;border-radius:4px;font-style:normal;font-size:11px;font-weight:800;color:#ff6010;border:1px solid #ffc59e;background:#fff4ee}
+.job-card-status{flex:0 0 auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.job-card-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#c1cbc8}
+.job-card-status.open::before{background:var(--brand)}
+.job-card-status.open{color:var(--brand-dark)}
+.job-card-meta{margin-top:6px;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.job-card-jd{margin-top:6px;font-size:11px;color:var(--brand-dark)}
+.job-card-jd.done{color:#1c8a5f}
+/* 卡内 CTA：引导点击补充岗位详情与匹配规则 */
+.job-card-cta{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:9px;padding:7px 10px;border-radius:8px;background:#fff4dd;color:#a05c00;font-size:12px;font-weight:700;border:1px solid #f3d79a}
+.job-card-cta::after{content:'›';font-size:14px;line-height:1}
+.job-card:hover .job-card-cta{background:#ffe9bd}
+/* 列表顶部待办提示条：N 个岗位未配置完成时显示 */
+.job-todo-banner{margin-bottom:10px;padding:9px 12px;border:1px solid #f3d79a;border-radius:10px;background:#fff8e8;color:#8a5300;font-size:12px;line-height:1.55}
+.job-todo-banner.hidden{display:none}
+.job-edit-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.job-edit-head h3{flex:1;font-size:15px;color:var(--brand-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.text-button{min-height:30px;padding:5px 9px;border:0;border-radius:7px;color:var(--brand-dark);background:var(--brand-soft);font-size:12px;font-weight:800;cursor:pointer}
+.text-button:hover{filter:brightness(.96)}
+.privacy-note{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}
+
+@media(max-width:380px){
+  .app-header{align-items:flex-start;flex-wrap:wrap}.header-actions{width:100%}.header-button{flex:1}.brand p{max-width:235px}
+  .mode-card{font-size:13px;gap:4px}.mode-number{width:19px;height:19px;flex-basis:19px}
+  .form-grid,.style-options{grid-template-columns:1fr}.wide{grid-column:auto}
+  .prompt-heading{align-items:stretch;flex-direction:column}.rule-actions{align-items:stretch;flex-direction:column}.help-button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

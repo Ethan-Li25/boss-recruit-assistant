@@ -1,0 +1,14 @@
+node_modules/
+.runtime/
+runtime/
+out/
+deliver/
+publish/
+*.log
+*-out.txt
+*-err.txt
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

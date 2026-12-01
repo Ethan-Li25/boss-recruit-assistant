@@ -1,0 +1,13 @@
+﻿{"modelCalls":2,"greetCount":2,"workflowError":false,"skipLogs":[],"readLogs":["张三：已从弹层前台读取简历正文 130 字","王敏：已从弹层前台读取简历正文 123 字"],"completed":{"workflow":"recruitment","scannedCount":2,"matchedCount":2,"actedCount":2,"downloadedCount":2,"skippedCount":0,"failedCount":0}}
+FRONTEND_EXIT=0
+node : page.waitForFunction: Timeout 20000ms exceeded.
+所在位置 C:\Users\EDY\AppData\Local\Temp\genie-ps-1790508414268-8whvfg.ps1:815 字符: 367
++ ... ests\_run_frontend.txt; node tests/greet-close-resume.js *>&1 | Out-F ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (page.waitForFun...000ms exceeded.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at C:\Users\EDY\Desktop\bosschajian\tests\greet-close-resume.js:100:19 {
+  log: [],
+  name: 'TimeoutError'
+}

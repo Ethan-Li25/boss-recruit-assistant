@@ -1,0 +1,11 @@
+﻿node : page.waitForFunction: Timeout 20000ms exceeded.
+所在位置 C:\Users\EDY\AppData\Local\Temp\genie-ps-1790510282363-ot0iwl.ps1:813 字符: 121
++ ... \22.22.2-3;"+$env:PATH; node tests/greet-close-resume.js *>&1 | Out-F ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (page.waitForFun...000ms exceeded.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at C:\Users\EDY\Desktop\bosschajian\tests\greet-close-resume.js:100:19 {
+  log: [],
+  name: 'TimeoutError'
+}

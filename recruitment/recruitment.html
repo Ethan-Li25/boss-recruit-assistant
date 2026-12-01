@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BOSS 招聘助手侧边栏</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="recruitment.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <div><h1>BOSS 招聘助手</h1><p id="connection-text"><span class="status-dot checking"></span>正在检测 BOSS 页面…</p></div>
+    </div>
+    <div class="header-actions">
+      <button id="open-job-settings" class="header-button" type="button" aria-controls="job-panel" aria-expanded="false">岗位设置</button>
+      <button id="open-model-settings" class="header-button" type="button" aria-controls="ai-rules-panel" aria-expanded="false">模型设置</button>
+    </div>
+  </header>
+
+  <div class="status-strip"><span id="run-badge" class="badge">未运行</span><span id="active-mode-label">牛人触达</span></div>
+
+  <nav class="mode-switch" aria-label="工作模式">
+    <button class="mode-card active" data-mode="greet" type="button"><span class="mode-number">1</span><span>牛人触达</span></button>
+    <button class="mode-card" data-mode="reply" type="button"><span class="mode-number">2</span><span>招呼回复</span></button>
+    <button class="mode-card" data-mode="download" type="button"><span class="mode-number">3</span><span>简历下载</span></button>
+  </nav>
+
+  <div id="settings-backdrop" class="settings-backdrop hidden"></div>
+
+  <section class="settings-sheet hidden" id="job-panel" aria-labelledby="job-settings-title">
+      <div class="settings-head"><div><h2 id="job-settings-title">岗位设置</h2><p>同步 BOSS 开放中岗位，逐个配置 JD 与匹配规则</p></div><button class="sheet-close" data-close-settings type="button" aria-label="关闭岗位设置">×</button></div>
+
+      <!-- 一级：岗位列表（BOSS 职位管理风格） -->
+      <div id="job-list-view">
+        <div class="job-sync-row">
+          <button id="sync-jobs" class="btn primary" type="button">⟳ 同步岗位信息</button>
+          <span class="hint" id="job-sync-hint">自动跳转 BOSS「职位管理」，抓取开放中岗位</span>
+        </div>
+        <div id="job-todo-banner" class="job-todo-banner hidden" role="status"></div>
+        <div id="job-cards" class="job-cards"><div class="empty">暂无岗位。点击「同步岗位信息」从 BOSS 导入。</div></div>
+        <div id="job-sync-log" class="job-sync-log" aria-live="polite"></div>
+        <label class="wide">简历下载筛选岗位<select id="download-job-filter"><option value="">全部岗位</option></select><span class="hint">简历下载时只处理该岗位的会话</span></label>
+      </div>
+
+      <!-- 二级：岗位编辑 -->
+      <div id="job-edit-view" class="hidden">
+        <div class="job-edit-head"><button id="back-to-jobs" class="text-button" type="button">‹ 返回岗位列表</button><h3 id="job-edit-title">编辑岗位</h3></div>
+        <input id="position-select" type="hidden">
+        <div class="form-grid">
+          <label class="wide">岗位名称<input id="job-name" placeholder="例如：售前工程师"></label>
+          <label>薪资范围<input id="job-salary" placeholder="例如：10-15K"></label>
+          <label>工作地点<input id="job-location" placeholder="例如：西安"></label>
+          <label>最低工作年限<input id="job-years" type="number" min="0" placeholder="例如：3"></label>
+          <label>最低学历<select id="job-degree"><option value="">不限</option><option>大专</option><option>本科</option><option>硕士</option><option>博士</option></select></label>
+          <label>最低年龄<input id="age-min" type="number" min="16" max="80" placeholder="可选"></label>
+          <label>最高年龄<input id="age-max" type="number" min="16" max="80" placeholder="可选"></label>
+          <label class="wide">职位描述（JD）<textarea id="job-jd" rows="6" placeholder="粘贴岗位职责、核心技能与加分项"></textarea></label>
+        </div>
+        <section class="prompt-section">
+          <div class="prompt-heading"><div><h3>本岗位匹配规则</h3><p>仅对该岗位生效，模型按此规则筛选简历</p></div><button id="restore-job-rule" class="help-button filled" type="button">恢复默认规则</button></div>
+          <textarea id="job-match-rule" rows="8" aria-label="本岗位匹配规则"></textarea>
+        </section>
+        <div class="row compact"><button id="save-position" class="btn secondary" type="button">保存岗位</button><button id="delete-position" class="btn ghost" type="button">删除</button></div>
+      </div>
+  </section>
+
+  <section class="settings-sheet hidden" id="ai-rules-panel" aria-labelledby="model-settings-title">
+      <div class="settings-head"><div><h2 id="model-settings-title">模型 API 与规则</h2><p>匹配、简历筛选和回复内容均由模型按规则生成</p></div><button class="sheet-close" data-close-settings type="button" aria-label="关闭模型设置">×</button></div>
+      <div class="form-grid">
+        <label class="wide">API 基础地址<input id="model-base-url" type="url" value="https://api.openai.com/v1" placeholder="https://api.openai.com/v1"><span class="hint">使用 OpenAI 兼容格式，不要填 /models 或 /chat/completions</span></label>
+        <label class="wide">API 密钥<input id="model-api-key" type="password" autocomplete="off" placeholder="sk-..."></label>
+        <label class="wide">可用模型<select id="model-name"><option value="">请先获取模型列表</option></select><span id="model-provider" class="hint">将根据 API 地址自动识别提供商</span></label>
+        <div class="row compact api-actions wide"><button id="load-models" class="btn secondary" type="button">获取可用模型</button><button id="test-model" class="btn ghost" type="button">测试连通性</button></div>
+        <div id="api-test-result" class="api-result hidden wide" role="status" aria-live="polite"></div>
+      </div>
+      <section class="prompt-section reply-style-section">
+        <div class="prompt-heading"><div><h3>个性化匹配回复</h3><p>通用回复规则已内置，只需选择表达风格</p></div><span class="fixed-tag">系统规则</span></div>
+        <div class="fixed-rule-copy">系统会结合岗位资料、匹配结果和最近对话生成可直接发送的中文回复；高匹配时邀请继续沟通，低匹配时礼貌婉拒，并优先回答候选人的最后一个问题。</div>
+        <fieldset class="style-options">
+          <legend>回复风格</legend>
+          <label><input type="radio" name="reply-style" value="professional" checked><span><b>专业友好</b><small>自然、清晰，适合大多数岗位</small></span></label>
+          <label><input type="radio" name="reply-style" value="concise"><span><b>简洁直接</b><small>控制篇幅，快速说明沟通意向</small></span></label>
+          <label><input type="radio" name="reply-style" value="warm"><span><b>热情积极</b><small>更有亲和力，突出候选人亮点</small></span></label>
+          <label><input type="radio" name="reply-style" value="formal"><span><b>稳重正式</b><small>措辞克制，适合管理和专业岗位</small></span></label>
+        </fieldset>
+        <textarea id="reply-prompt" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
+      </section>
+      <p class="privacy-note">候选人页面文本和岗位资料会发送到你配置的模型 API；API 密钥仅保存在扩展本地存储中。</p>
+  </section>
+
+  <main>
+    <section class="page-requirement" aria-live="polite">
+      <span class="requirement-icon" aria-hidden="true">→</span>
+      <div><strong>点击开始后自动跳转</strong><p id="page-path">BOSS直聘 → 推荐牛人</p></div>
+    </section>
+
+    <section class="section run-panel">
+      <div class="section-title"><span class="step" id="run-step">1</span><div><h2 id="mode-title">牛人触达设置</h2><p id="mode-desc">读取推荐牛人资料，由模型判断是否发起招呼。</p></div></div>
+      <label id="download-limit-wrap" class="hidden">下载上限<input id="download-limit" type="number" min="0" value="0"><span class="hint">0 表示不限制</span></label>
+      <label id="download-date-wrap" class="hidden">日期范围<span class="range-inputs"><input id="download-date-from" type="date"><i>至</i><input id="download-date-to" type="date"></span><span class="hint">按会话列表显示的时间过滤（支持「昨天」「周三」「9月27日」等写法），留空表示不限；识别不出时间的会话会放行并记录提示</span></label>
+      <label id="batch-wrap"><span id="batch-label">打招呼数量</span><input id="batch-limit" type="number" min="1" max="50" value="10"><span id="batch-hint" class="hint">本次最多向多少位候选人打招呼；填写 1–50，达到数量后自动停止。</span></label>
+      <label id="threshold-wrap"><span id="threshold-label">最低契合值</span><input id="threshold" type="number" min="0" max="100" value="60"><span class="hint">填写 0–100，数值越高筛选越严格；模型契合度达到该值且建议推进时，才会打招呼或回复。</span></label>
+      <label class="confirm" id="confirm-wrap"><input id="confirm-auto" type="checkbox"><span>我确认由插件自动发送消息或发起招呼</span></label>
+      <p class="safety" id="safety-text">候选人资料会发送给配置的模型 API；遇到验证、限流或连续 3 次失败时自动停止。</p>
+      <div class="row action-row"><button id="start" class="btn primary" type="button">开始牛人触达</button><button id="stop" class="btn danger" type="button" disabled>停止</button></div>
+    </section>
+
+    <section class="section status-panel">
+      <div class="status-head"><div><h2><span id="log-mode-label">牛人触达</span>运行日志</h2><p id="phase">等待开始</p></div><div class="status-head-actions"><button id="toggle-log-expand" class="text-button" type="button" aria-expanded="false">展开日志</button><button id="clear-logs" class="text-button" type="button">清空日志</button></div></div>
+      <div id="stats" class="stats">
+        <span><b id="stat-scanned">0</b><i id="label-scanned">已扫描</i></span>
+        <span id="stat-matched-wrap"><b id="stat-matched">0</b><i>匹配</i></span>
+        <span><b id="stat-acted">0</b><i id="label-acted">已下载</i></span>
+        <span><b id="stat-skipped">0</b><i>跳过</i></span>
+        <span><b id="stat-failed">0</b><i>失败</i></span>
+      </div>
+      <div id="logs" class="logs" aria-live="polite"><div class="empty">运行日志会显示在这里</div></div>
+      <button id="collapse-log" class="collapse-log" type="button" aria-label="缩小日志">缩小日志</button>
+    </section>
+  </main>
+  <script src="../lib/constants.js"></script>
+  <script src="job-settings.js"></script>
+  <script src="model-settings.js"></script>
+  <script src="recruitment.js"></script>
+</body>
+</html>

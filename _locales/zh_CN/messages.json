@@ -1,0 +1,14 @@
+{
+  "extensionName": {
+    "message": "BOSS直聘招聘助手"
+  },
+  "extensionShortName": {
+    "message": "BOSS招聘助手"
+  },
+  "extensionDescription": {
+    "message": "Microsoft Edge 侧边栏招聘助手，集成简历批量下载、AI 匹配牛人触达与新招呼智能回复。"
+  },
+  "actionTitle": {
+    "message": "打开 BOSS 招聘助手侧边栏"
+  }
+}
